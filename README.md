@@ -5,7 +5,8 @@
 全屏首屏轮播、黑色底、宋体大标题、四列作品网格、分类手风琴和独立灯箱。
 
 > 现状：8 张作品图片都还是本地生成的占位图（图内带 `SAMPLE` 标记，标题里带“示例”）。
-> 正式上线前需要替换成你的真实照片。旧站暂未改动，GitHub Pages 也还没有推送。
+> 正式使用前需要替换成你的真实照片。新站已发布在 [syoukoy.github.io](https://syoukoy.github.io/)，
+> 旧站内容保留在 `legacy-site-main` 和 `legacy-site-master` 分支。
 
 ## 页面
 
@@ -76,13 +77,17 @@ npm run images
 
 ## 发布到 GitHub Pages
 
-仓库目标为 `SyoukoY/SyoukoY.github.io`。工作流在 `.github/workflows/deploy.yml`。
+线上地址：[syoukoy.github.io](https://syoukoy.github.io/)，仓库为 `SyoukoY/SyoukoY.github.io`。
 
-首次发布前需要在仓库的 **Settings → Pages → Build and deployment** 中把
-**Source** 选为 **GitHub Actions**。之后推送到 `main` 即会构建并发布。
+站点通过 `.github/workflows/deploy.yml` 在每次推送到 `main` 时构建并发布；
+**Settings → Pages → Build and deployment** 的 Source 已切换为 **GitHub Actions**。
 
-当前这个目录还没有推送到 GitHub：需要你在本机完成一次 GitHub 登录授权，或者把仓库
-访问权限交给我。旧的 GitHub Pages 站点没有被修改。
+2026-12-20 的迁移保留了旧站备份：
+
+- `legacy-site-main`：迁移前的 main 分支（旧站页面）
+- `legacy-site-master`：迁移前的 master 分支
+
+另有两份 tar 备份保存在本地工作区的 `backups/legacy-site/` 目录，未提交到仓库。
 
 ## 后续迁移
 

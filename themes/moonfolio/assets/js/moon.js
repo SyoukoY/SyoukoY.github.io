@@ -183,22 +183,6 @@
                 hero.classList.toggle('is-paused', paused);
             };
 
-            var preloadHeroSlide = function (index) {
-                if (heroSlides.length < 2) {
-                    return;
-                }
-                var slide = heroSlides[((index % heroSlides.length) + heroSlides.length) % heroSlides.length];
-                if (!slide) {
-                    return;
-                }
-                var preloaded = new Image();
-                if (slide.srcset) {
-                    preloaded.srcset = slide.srcset;
-                    preloaded.sizes = '100vw';
-                }
-                preloaded.src = slide.src;
-            };
-
             var finishHeroTransition = function (sequence, oldLayer) {
                 if (sequence !== transitionSeq) {
                     return;
@@ -210,8 +194,6 @@
                 currentLayer.removeAttribute('aria-hidden');
                 nextLayer = oldLayer;
                 transitioning = false;
-                preloadHeroSlide(currentSlide + 1);
-                preloadHeroSlide(currentSlide - 1);
                 if (pendingSlide !== null) {
                     var queued = pendingSlide;
                     pendingSlide = null;
@@ -333,8 +315,6 @@
             });
 
             paintHeroControls(0);
-            preloadHeroSlide(1);
-            preloadHeroSlide(-1);
             startHero();
         }
     }

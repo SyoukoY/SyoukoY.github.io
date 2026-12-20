@@ -62,7 +62,7 @@
                         {{- $img1000 := partial "photo-url.html" (dict "photo" . "width" 1000) -}}
                         {{- $img1280 := partial "photo-url.html" (dict "photo" . "width" 1280) -}}
                         {{- $img1920 := partial "photo-url.html" (dict "photo" . "width" 1920) -}}
-                        <img class="explorer-card__image" src="{{ $img640 }}" srcset="{{ $img640 }} 640w, {{ $img1000 }} 1000w, {{ $img1280 }} 1280w, {{ $img1920 }} 1920w" sizes="(min-width: 901px) 13vw, 33vw" alt="" loading="lazy" decoding="async">
+                        <img class="explorer-card__image" src="{{ $img640 }}" srcset="{{ $img640 }} 640w, {{ $img1000 }} 1000w, {{ $img1280 }} 1280w, {{ $img1920 }} 1920w" sizes="(min-width: 901px) 13vw, 33vw" alt="" loading="lazy" decoding="async" fetchpriority="low">
                     {{- end }}
                     <span class="explorer-card__scrim" aria-hidden="true"></span>
                     <span class="explorer-card__focus" aria-hidden="true">

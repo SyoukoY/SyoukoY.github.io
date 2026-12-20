@@ -43,6 +43,8 @@
   {{- $hero := partialCached "hero-photos.html" . "hero" -}}
   {{- with $hero -}}
     {{- $first := index . 0 -}}
-    <link rel="preload" as="image" href="{{ partial "photo-url.html" (dict "photo" $first "width" 1920) }}" imagesrcset="{{ printf "%s 640w, %s 960w, %s 1280w, %s 1920w" (partial "photo-url.html" (dict "photo" $first "width" 640)) (partial "photo-url.html" (dict "photo" $first "width" 960)) (partial "photo-url.html" (dict "photo" $first "width" 1280)) (partial "photo-url.html" (dict "photo" $first "width" 1920)) }}" imagesizes="100vw" fetchpriority="high">
+    {{/* 只在会明确命中 1920 宽的大屏上预载；手机/平板交给 img 的 srcset 选择。
+         Hugo 的 minify 会把 imagesrcset 里的空格编码成 %20，导致浏览器发出错误请求。 */}}
+    <link rel="preload" as="image" href="{{ partial "photo-url.html" (dict "photo" $first "width" 1920) }}" media="(min-width: 1281px)" fetchpriority="high">
   {{- end -}}
 {{- end -}}

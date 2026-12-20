@@ -5,7 +5,9 @@
 全屏首屏轮播、黑色底、宋体大标题、四列作品网格、分类手风琴和独立灯箱。
 
 > 现状：8 张作品图片都还是本地生成的占位图（图内带 `SAMPLE` 标记，标题里带“示例”）。
-> 正式使用前需要替换成你的真实照片。新站已发布在 [syoukoy.github.io](https://syoukoy.github.io/)，
+> 正式使用前需要替换成你的真实照片。新站现在以
+> [yueqiu-photo.pages.dev](https://yueqiu-photo.pages.dev/)（Cloudflare Pages）为主站，
+> [syoukoy.github.io](https://syoukoy.github.io/)（GitHub Pages）作为备用镜像。
 > 旧站内容保留在 `legacy-site-main` 和 `legacy-site-master` 分支。
 
 ## 页面
@@ -48,9 +50,12 @@
 - 作品网格、分类封面、灯箱缩略图使用懒加载；首屏下方的分类封面使用低优先级。
 - 展示图按 640 / 800 / 960 / 1000 / 1200 / 1280 / 1920 多档宽度生成 WebP，浏览器按屏幕和像素密度选择。
 - 字体全部自托管并设置 `font-display: swap`，不依赖外部 CDN。
-- GitHub Pages 的静态资源缓存只有 10 分钟，且服务器在海外，中国大陆访问速度受跨境网络影响较大。
-  如果访问者主要在中国大陆，建议把图片或整站迁到国内对象存储 + CDN（需要域名；使用国内 CDN 通常需要 ICP 备案），
-  或在没有备案条件时使用香港节点/CDN。Cloudflare 等海外 CDN 可以改善部分线路，但国内速度仍不保证。
+- 主站使用 Cloudflare Pages：图片、字体、CSS、JS 在 `static/_headers` 中设置为一年缓存，
+  HTML 保持每次校验，返访时不需要重新下载大图。
+- GitHub Pages 的静态资源缓存只有 10 分钟，且服务器在海外，中国大陆访问速度受跨境网络影响较大，
+  因此仅作为备用镜像。如果访问者主要在中国大陆，后续仍可迁移到国内对象存储 + CDN
+  （需要域名；使用国内 CDN 通常需要 ICP 备案）。Cloudflare 等海外 CDN 可以改善部分线路，
+  但国内速度不保证。
 
 ## 本地预览
 
@@ -95,12 +100,32 @@ npm run images
 
 整站运行时资源都在本地，不依赖外部字体或脚本 CDN。
 
-## 发布到 GitHub Pages
+## 发布到 Cloudflare Pages（主站）
 
-线上地址：[syoukoy.github.io](https://syoukoy.github.io/)，仓库为 `SyoukoY/SyoukoY.github.io`。
+线上地址：[yueqiu-photo.pages.dev](https://yueqiu-photo.pages.dev/)。
+
+项目是 Cloudflare Pages 的 **Direct Upload** 项目，没有绑定 GitHub 自动构建；当前版本由本地构建后上传：
+
+```bash
+hugo --gc --minify --cleanDestinationDir --panicOnWarning
+npx wrangler pages deploy public --project-name yueqiu-photo --branch main
+```
+
+如果本机没有 Wrangler，可以用 `npx wrangler` 临时执行，或者先运行
+`npx wrangler login` 完成 Cloudflare 授权。根目录的 `static/_headers` 会随构建进入 `public/`，
+给 Cloudflare Pages 提供图片、字体、CSS、JS 的长缓存规则；GitHub Pages 会忽略这些规则。
+
+以后如果需要自动部署，可以把 GitHub 仓库接入 Cloudflare Pages，或者新增一个 GitHub Actions
+工作流调用 Wrangler；目前还没有配置。
+
+## 发布到 GitHub Pages（备用镜像）
+
+GitHub Pages 地址：[syoukoy.github.io](https://syoukoy.github.io/)，仓库为 `SyoukoY/SyoukoY.github.io`。
 
 站点通过 `.github/workflows/deploy.yml` 在每次推送到 `main` 时构建并发布；
 **Settings → Pages → Build and deployment** 的 Source 已切换为 **GitHub Actions**。
+由于 `hugo.toml` 的 `baseURL` 已指向 Cloudflare 主站，GitHub Pages 镜像的 canonical、RSS
+和分享元信息会指向主站。
 
 2026-12-20 的迁移保留了旧站备份：
 
@@ -111,7 +136,8 @@ npm run images
 
 ## 后续迁移
 
-- 自定义域名：只需要修改 `hugo.toml` 里的 `baseURL`，再在域名 DNS 指向 GitHub Pages。
+- 自定义域名：在 Cloudflare Pages 项目里绑定域名，再把 `hugo.toml` 的 `baseURL` 改为新域名并重新部署。
+  走 Cloudflare Pages 本身不需要 ICP 备案。
 - 迁移到自己的服务器：整个 `public/` 目录都是纯静态文件，可以直接复制到 Nginx。
 - 如果以后本站的展示图片超过 GitHub Pages 的站点容量，再把图片目录迁到对象存储，
   只改图片 URL 前缀即可。

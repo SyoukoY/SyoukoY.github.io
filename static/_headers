@@ -1,0 +1,18 @@
+# Cloudflare Pages 缓存规则。
+# HTML 不在这里覆盖缓存，保持 Pages 默认的每次校验，避免发布后看到旧页面。
+# 图片 URL 带 ?v=<内容版本>，字体和 CSS/JS 文件名为指纹/固定版本，可以长缓存。
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/noto-serif-sc/files/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/cormorant-garamond/files/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable

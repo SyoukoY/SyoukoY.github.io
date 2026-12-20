@@ -1,0 +1,48 @@
+{{ define "main" }}
+    {{- $photos := partialCached "photo-list.html" . "all" -}}
+    {{- if .Parent.IsHome }}
+        {{- $cats := partialCached "category-list.html" . "cats" -}}
+        <section class="categories-page">
+            <header class="page-header page-header--split">
+                <div class="container">
+                    <div class="page-header__split">
+                        <h1>{{ .Title }}</h1>
+                        <span class="page-header__meta">共 {{ len $cats }} 个分类</span>
+                    </div>
+                </div>
+            </header>
+            <div class="container">
+                {{- if $cats }}
+                    {{ partial "category-showcase.html" (dict "categories" $cats) }}
+                {{- else }}
+                    <p class="gallery-empty">还没有分类。</p>
+                {{- end }}
+            </div>
+        </section>
+    {{- else }}
+        {{- $catKey := .File.ContentBaseName -}}
+        {{- $catPhotos := where $photos "category" $catKey -}}
+        <section class="gallery-page">
+            <header class="page-header">
+                <div class="container">
+                    <h1>{{ .Title }}</h1>
+                    {{- with .Description }}
+                        <p class="page-description">{{ . }}</p>
+                    {{- end }}
+                    <p class="photo-count">共 {{ len $catPhotos }} 张作品</p>
+                </div>
+            </header>
+            <div class="container">
+                {{- if $catPhotos }}
+                    <div class="photo-grid photo-grid--category">
+                        {{- range $catPhotos }}
+                            {{ partial "photo-card.html" (dict "photo" .) }}
+                        {{- end }}
+                    </div>
+                {{- else }}
+                    <p class="gallery-empty">这个分类下还没有作品。</p>
+                {{- end }}
+            </div>
+        </section>
+    {{- end }}
+{{ end }}

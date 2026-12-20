@@ -1,0 +1,60 @@
+{{- $catMap := dict -}}
+{{- with site.GetPage "/categories" -}}
+  {{- range .Sections.ByWeight -}}
+    {{- $key := .File.ContentBaseName -}}
+    {{- $catMap = merge $catMap (dict $key (dict "title" .Title "url" .RelPermalink)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $locMap := dict -}}
+{{- with hugo.Data.locations -}}
+  {{- range .location -}}
+    {{- $locMap = merge $locMap (dict .name .slug) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $shards := hugo.Data.photos | default dict -}}
+{{- $yearKeys := slice -}}
+{{- $preKeys := slice -}}
+{{- range $key, $value := $shards -}}
+  {{- if findRE `^[0-9]{4}$` $key -}}
+    {{- $yearKeys = $yearKeys | append $key -}}
+  {{- else -}}
+    {{- $preKeys = $preKeys | append $key -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $rawPhotos := slice -}}
+{{- range collections.Reverse (sort $yearKeys) -}}
+  {{- with index $shards . -}}
+    {{- with .photo -}}
+      {{- range . -}}{{- $rawPhotos = $rawPhotos | append . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range sort $preKeys -}}
+  {{- with index $shards . -}}
+    {{- with .photo -}}
+      {{- range . -}}{{- $rawPhotos = $rawPhotos | append . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $photos := slice -}}
+{{- range $rawPhotos -}}
+  {{- $slug := strings.TrimSuffix (path.Ext .src) (path.Base .src) -}}
+  {{- $date := time.AsTime .time -}}
+  {{- $orientation := "landscape" -}}
+  {{- if lt (int .width) (int .height) -}}{{- $orientation = "portrait" -}}{{- end -}}
+  {{- $scope := $orientation -}}
+  {{- if .featured -}}{{- $scope = printf "featured %s" $orientation -}}{{- end -}}
+  {{- $cat := index $catMap .category -}}
+  {{- $catTitle := .category -}}
+  {{- $catURL := printf "/categories/%s/" .category -}}
+  {{- with $cat -}}{{- $catTitle = .title -}}{{- $catURL = .url -}}{{- end -}}
+  {{- $locSlug := default (urlize .location) (index $locMap .location) -}}
+  {{- $extra := dict "slug" $slug "year" (substr .time 0 4) "orientation" $orientation "scope" $scope "categoryTitle" $catTitle "categoryUrl" $catURL "locationSlug" $locSlug "dateLabel" ($date.Format "2006年1月2日") "dateShort" ($date.Format "2006.01.02") -}}
+  {{- $photos = $photos | append (merge . $extra) -}}
+{{- end -}}
+
+{{- return $photos -}}

@@ -1,0 +1,7 @@
+{{- $p := .photo -}}
+{{- $w := int (.width | default 800) -}}
+{{- $format := .format | default "webp" -}}
+{{- $base := printf "/images/photos/w_%d/%s.%s" $w $p.slug $format -}}
+{{- $url := $base -}}
+{{- with $p.hash -}}{{- $url = printf "%s?v=%s" $base . -}}{{- end -}}
+{{- return $url -}}

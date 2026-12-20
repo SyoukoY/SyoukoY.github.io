@@ -1,0 +1,12 @@
+{{- $photos := partialCached "photo-list.html" . "all" -}}
+{{- $cats := slice -}}
+{{- with site.GetPage "/categories" -}}
+  {{- range .Sections.ByWeight -}}
+    {{- $key := .File.ContentBaseName -}}
+    {{- $catPhotos := where $photos "category" $key -}}
+    {{- $cover := dict -}}
+    {{- with $catPhotos -}}{{- $cover = index . 0 -}}{{- end -}}
+    {{- $cats = $cats | append (dict "key" $key "title" .Title "url" .RelPermalink "weight" .Weight "count" (len $catPhotos) "cover" $cover) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $cats -}}

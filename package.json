@@ -1,0 +1,12 @@
+{
+  "name": "yueqiu-photo-site",
+  "private": true,
+  "version": "0.2.0",
+  "description": "月球上见面 摄影作品集（Hugo 静态站）",
+  "scripts": {
+    "images": "node tools/build-display-images.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

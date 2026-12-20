@@ -1,0 +1,102 @@
+# 月球上见面 · 摄影作品集
+
+一个只展示、不提供原图下载的个人摄影网站。当前版本按
+[photo.z41sarrebol.cn](https://photo.z41sarrebol.cn/) 的深色画册风格制作：
+全屏首屏轮播、黑色底、宋体大标题、四列作品网格、分类手风琴和独立灯箱。
+
+> 现状：8 张作品图片都还是本地生成的占位图（图内带 `SAMPLE` 标记，标题里带“示例”）。
+> 正式上线前需要替换成你的真实照片。旧站暂未改动，GitHub Pages 也还没有推送。
+
+## 页面
+
+- `/` 首页：全屏轮播 + 可点击聚焦的分类封面浏览区
+- `/gallery/` 全部作品：范围、年份、地点、类型四组筛选
+- `/categories/` 作品分类：桌面端横向手风琴，手机端纵向折叠列表
+- `/categories/<key>/` 单个分类：该分类的作品网格
+- `/footprint/` 足迹：按拍摄地点聚合的地点入口
+- `/about/` 关于
+
+## 动效与交互
+
+- **首页首屏**：双图层图片交叉淡入并缓慢推近，右侧标记线显示当前轮播进度；标题、说明和按钮分层入场。
+  鼠标悬停、键盘聚焦或页面在后台时暂停轮播。
+- **首页分类浏览**：参考 Project Aperture 的聚焦浏览方式。封面默认灰度显示，悬停时略微还原色彩；
+  点击后当前封面放大居中并还原色彩，左右封面变暗，显示作品数量、关闭按钮和“浏览作品”；
+  支持左右方向键切换、`Esc` 返回，点击当前封面进入该分类。
+- **作品网格**：卡片进入视口时上浮，图片从灰度渐变为彩色；筛选后新露出的卡片会重新入场。
+  每张作品下方常驻标题、拍摄地和日期。
+- **灯箱**：模糊图片底色、左右切换、缩略图胶片条，以及右侧信息面板
+  （地点、日期、机身、镜头、焦距、光圈、快门、感光度）。支持自动播放进度条、全屏、
+  键盘方向键、`Esc` 关闭和手机滑动切换。
+- **跨页与主题**：使用 View Transitions API 做页面交叉淡入和主题切换；不支持时自动回退到普通切换。
+- **可访问性**：所有动效都尊重 `prefers-reduced-motion`；灯箱支持焦点循环与返回触发卡片。
+
+## 本地预览
+
+需要 Hugo `0.172.4`（普通版即可，不需要 extended）。
+
+```bash
+hugo server
+```
+
+或者先构建再查看 `public/`：
+
+```bash
+hugo --gc --minify --cleanDestinationDir
+```
+
+项目是纯静态站点，不依赖 Node 才能构建。Node 只用于重新生成展示图：
+
+```bash
+npm install
+npm run images
+```
+
+## 放入真实照片
+
+1. 把原图母版放到 `source-images/`。该目录已被 `.gitignore` 忽略，不会进入公开仓库。
+2. 运行 `npm run images`，生成 `static/images/photos/w_<width>/<name>.webp`。
+3. 在 `data/photos/2026.toml` 里按现有条目格式补充元数据：`src`、`alt`、`category`、
+   `time`、`place`、`location`、`width`、`height`、`hash`、`featured` 等。
+4. 把占位条目从 `data/photos/2026.toml` 删除。
+
+模板不提供原始 JPG 的公开路径，也没有下载按钮；原图只留在本地。
+
+## 主题与文件
+
+- 主题：`themes/moonfolio/`（为本站新写的 Hugo 主题）
+- 页面模板：`themes/moonfolio/layouts/`
+- 样式/脚本：`themes/moonfolio/assets/`
+- 字体：`static/fonts/noto-serif-sc/`、`static/fonts/cormorant-garamond/`
+- 字体许可：`static/fonts/licenses/`
+- 站点配置：`hugo.toml`
+- 图标：`static/icons/`
+
+整站运行时资源都在本地，不依赖外部字体或脚本 CDN。
+
+## 发布到 GitHub Pages
+
+仓库目标为 `SyoukoY/SyoukoY.github.io`。工作流在 `.github/workflows/deploy.yml`。
+
+首次发布前需要在仓库的 **Settings → Pages → Build and deployment** 中把
+**Source** 选为 **GitHub Actions**。之后推送到 `main` 即会构建并发布。
+
+当前这个目录还没有推送到 GitHub：需要你在本机完成一次 GitHub 登录授权，或者把仓库
+访问权限交给我。旧的 GitHub Pages 站点没有被修改。
+
+## 后续迁移
+
+- 自定义域名：只需要修改 `hugo.toml` 里的 `baseURL`，再在域名 DNS 指向 GitHub Pages。
+- 迁移到自己的服务器：整个 `public/` 目录都是纯静态文件，可以直接复制到 Nginx。
+- 如果以后本站的展示图片超过 GitHub Pages 的站点容量，再把图片目录迁到对象存储，
+  只改图片 URL 前缀即可。
+
+## 设计参考与许可
+
+- 风格与版式参考：[PhotoFolio](https://github.com/guanqr/photo-folio)（MIT）。
+  本站的 `themes/moonfolio` 是独立实现，没有直接复制原主题模板。
+- 浏览与动效参考：[Project Aperture](https://www.project-aperture.com/)。
+- 照片信息展示参考：[Guanqr 观鸟作品页](https://photo.guanqr.com/series/birdwatching/)。
+- 字体：Noto Serif SC、Cormorant Garamond，均为 SIL Open Font License 1.1。
+  完整授权文本见 `static/fonts/licenses/`。
+- 其它说明见 `THIRD_PARTY_NOTICES.md`。

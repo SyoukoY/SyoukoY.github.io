@@ -1,0 +1,215 @@
+# 足迹地图与地点页统一数据源：name 必须与照片数据（data/photos/）的 location 字段逐字一致
+# slug 决定地点页 URL（/footprint/<slug>/，由 content/footprint/_content.gotmpl 构建期生成）与画廊筛选参数
+# 照片 location 未登记进本表时构建报错（地点页无法生成，链接会 404）
+# lat/lng 保留备用：地图点迹使用照片自身的 lat/lng，本表坐标当前不参与展示
+# 地图视图按照片坐标自动适配到全部拍摄点范围（fit-to-bounds）
+
+[[location]]
+name = "广东"
+slug = "guangdong"
+lat = 23.13
+lng = 113.26
+
+[[location]]
+name = "浙江"
+slug = "zhejiang"
+lat = 30.27
+lng = 120.15
+
+[[location]]
+name = "云南"
+slug = "yunnan"
+lat = 26.86
+lng = 100.23
+
+[[location]]
+name = "安徽"
+slug = "anhui"
+lat = 29.92
+lng = 117.98
+
+[[location]]
+name = "福建"
+slug = "fujian"
+lat = 24.48
+lng = 118.09
+
+[[location]]
+name = "江西"
+slug = "jiangxi"
+lat = 29.25
+lng = 117.86
+
+[[location]]
+name = "上海"
+slug = "shanghai"
+lat = 31.23
+lng = 121.47
+
+[[location]]
+name = "江苏"
+slug = "jiangsu"
+lat = 32.06
+lng = 118.80
+
+[[location]]
+name = "天津"
+slug = "tianjin"
+lat = 39.13
+lng = 117.20
+
+[[location]]
+name = "青海"
+slug = "qinghai"
+lat = 36.78
+lng = 99.08
+
+[[location]]
+name = "内蒙古"
+slug = "inner-mongolia"
+lat = 42.36
+lng = 117.24
+
+[[location]]
+name = "日本"
+slug = "japan"
+lat = 35.68
+lng = 139.76
+
+[[location]]
+name = "河北"
+slug = "hebei"
+lat = 40.70
+lng = 117.25
+
+[[location]]
+name = "北京"
+slug = "beijing"
+lat = 39.90
+lng = 116.41
+
+[[location]]
+name = "重庆"
+slug = "chongqing"
+lat = 29.56
+lng = 106.55
+
+[[location]]
+name = "山西"
+slug = "shanxi"
+lat = 37.87
+lng = 112.55
+
+[[location]]
+name = "辽宁"
+slug = "liaoning"
+lat = 41.80
+lng = 123.43
+
+[[location]]
+name = "吉林"
+slug = "jilin"
+lat = 43.82
+lng = 125.32
+
+[[location]]
+name = "黑龙江"
+slug = "heilongjiang"
+lat = 45.80
+lng = 126.53
+
+[[location]]
+name = "山东"
+slug = "shandong"
+lat = 36.65
+lng = 117.12
+
+[[location]]
+name = "河南"
+slug = "henan"
+lat = 34.75
+lng = 113.62
+
+[[location]]
+name = "湖北"
+slug = "hubei"
+lat = 30.59
+lng = 114.30
+
+[[location]]
+name = "湖南"
+slug = "hunan"
+lat = 28.23
+lng = 112.94
+
+[[location]]
+name = "广西"
+slug = "guangxi"
+lat = 22.82
+lng = 108.37
+
+[[location]]
+name = "海南"
+slug = "hainan"
+lat = 20.04
+lng = 110.32
+
+[[location]]
+name = "四川"
+slug = "sichuan"
+lat = 30.57
+lng = 104.07
+
+[[location]]
+name = "贵州"
+slug = "guizhou"
+lat = 26.65
+lng = 106.63
+
+[[location]]
+name = "西藏"
+slug = "tibet"
+lat = 29.65
+lng = 91.14
+
+[[location]]
+name = "陕西"
+slug = "shaanxi"
+lat = 34.34
+lng = 108.94
+
+[[location]]
+name = "甘肃"
+slug = "gansu"
+lat = 36.06
+lng = 103.83
+
+[[location]]
+name = "宁夏"
+slug = "ningxia"
+lat = 38.49
+lng = 106.23
+
+[[location]]
+name = "新疆"
+slug = "xinjiang"
+lat = 43.83
+lng = 87.62
+
+[[location]]
+name = "台湾"
+slug = "taiwan"
+lat = 25.03
+lng = 121.56
+
+[[location]]
+name = "香港"
+slug = "hong-kong"
+lat = 22.32
+lng = 114.17
+
+[[location]]
+name = "澳门"
+slug = "macau"
+lat = 22.20
+lng = 113.54

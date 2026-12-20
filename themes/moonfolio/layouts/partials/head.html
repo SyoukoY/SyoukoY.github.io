@@ -1,0 +1,48 @@
+{{- $title := site.Title -}}
+{{- if eq .Kind "404" -}}
+  {{- $title = printf "页面未找到 - %s" site.Title -}}
+{{- else if not .IsHome -}}
+  {{- $title = printf "%s - %s" .Title site.Title -}}
+{{- end -}}
+{{- $description := site.Params.description -}}
+{{- if not .IsHome -}}{{- with .Description -}}{{- $description = . -}}{{- end -}}{{- end -}}
+{{- $photos := partialCached "photo-list.html" . "all" -}}
+{{- $ogPhoto := dict -}}
+{{- if .IsHome -}}
+  {{- $hero := partialCached "hero-photos.html" . "hero" -}}
+  {{- with $hero -}}{{- $ogPhoto = index . 0 -}}{{- end -}}
+{{- else -}}
+  {{- $featured := where $photos "featured" true -}}
+  {{- if gt (len $featured) 0 -}}{{- $ogPhoto = index $featured 0 -}}{{- else if gt (len $photos) 0 -}}{{- $ogPhoto = index $photos 0 -}}{{- end -}}
+{{- end -}}
+{{- $ogImage := "" -}}
+{{- with $ogPhoto -}}{{- $ogImage = absURL (partial "photo-url.html" (dict "photo" . "width" 1200)) -}}{{- end -}}
+{{- if not $ogImage -}}{{- $ogImage = absURL "/icons/android-chrome-512x512.png" -}}{{- end -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ site.Params.author }}">
+<meta name="theme-color" content="#08090a">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | absURL }}">
+<link rel="icon" href="{{ "icons/favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+<link rel="apple-touch-icon" href="{{ "icons/apple-touch-icon.png" | relURL }}" sizes="180x180">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $ogImage }}">
+<meta property="og:image:alt" content="{{ with $ogPhoto }}{{ .alt }}{{ else }}{{ site.Title }}{{ end }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $ogImage }}">
+<link rel="preload" href="{{ "fonts/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- if .IsHome -}}
+  {{- $hero := partialCached "hero-photos.html" . "hero" -}}
+  {{- with $hero -}}
+    {{- $first := index . 0 -}}
+    <link rel="preload" as="image" href="{{ partial "photo-url.html" (dict "photo" $first "width" 1920) }}" imagesrcset="{{ printf "%s 640w, %s 960w, %s 1280w, %s 1920w" (partial "photo-url.html" (dict "photo" $first "width" 640)) (partial "photo-url.html" (dict "photo" $first "width" 960)) (partial "photo-url.html" (dict "photo" $first "width" 1280)) (partial "photo-url.html" (dict "photo" $first "width" 1920)) }}" imagesizes="100vw" fetchpriority="high">
+  {{- end -}}
+{{- end -}}

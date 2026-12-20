@@ -1,0 +1,68 @@
+{{ define "main" }}
+    {{- $photos := partialCached "photo-list.html" . "all" -}}
+    {{- $cats := partialCached "category-list.html" . "cats" -}}
+    {{- $locs := partialCached "location-list.html" . "locs" -}}
+    {{- $catsSorted := sort $cats "count" "desc" -}}
+    {{- $years := slice -}}
+    {{- range $photos -}}
+        {{- if not (in $years .year) -}}{{- $years = $years | append .year -}}{{- end -}}
+    {{- end -}}
+    {{- $years = sort $years "value" "desc" -}}
+    <section class="gallery-page">
+        <header class="page-header">
+            <div class="container">
+                <h1>{{ .Title }}</h1>
+                {{- with .Description }}
+                    <p class="page-description">{{ . }}</p>
+                {{- end }}
+                <p class="photo-count">共 <span id="photo-count-num">{{ len $photos }}</span> 张作品</p>
+            </div>
+        </header>
+        <div class="container">
+            <div class="gallery-filters" role="group" aria-label="筛选作品">
+                <div class="filter-group" data-filter-group="scope">
+                    <span class="filter-label">作品范围</span>
+                    <div class="filter-options">
+                        <button class="filter-option is-active" type="button" data-value="" aria-pressed="true">全部</button>
+                        <button class="filter-option" type="button" data-value="featured" aria-pressed="false">精选</button>
+                        <button class="filter-option" type="button" data-value="landscape" aria-pressed="false">横构图</button>
+                        <button class="filter-option" type="button" data-value="portrait" aria-pressed="false">竖构图</button>
+                    </div>
+                </div>
+                <div class="filter-group" data-filter-group="year">
+                    <span class="filter-label">拍摄年份</span>
+                    <div class="filter-options">
+                        <button class="filter-option is-active" type="button" data-value="" aria-pressed="true">全部</button>
+                        {{- range $years }}
+                            <button class="filter-option" type="button" data-value="{{ . }}" aria-pressed="false">{{ . }}</button>
+                        {{- end }}
+                    </div>
+                </div>
+                <div class="filter-group" data-filter-group="location">
+                    <span class="filter-label">拍摄地点</span>
+                    <div class="filter-options">
+                        <button class="filter-option is-active" type="button" data-value="" aria-pressed="true">全部</button>
+                        {{- range $locs }}
+                            <button class="filter-option" type="button" data-value="{{ .slug }}" aria-pressed="false">{{ .name }}</button>
+                        {{- end }}
+                    </div>
+                </div>
+                <div class="filter-group" data-filter-group="category">
+                    <span class="filter-label">作品类型</span>
+                    <div class="filter-options">
+                        <button class="filter-option is-active" type="button" data-value="" aria-pressed="true">全部</button>
+                        {{- range $catsSorted }}
+                            <button class="filter-option" type="button" data-value="{{ .key }}" aria-pressed="false">{{ .title }}</button>
+                        {{- end }}
+                    </div>
+                </div>
+            </div>
+            <div class="photo-grid" id="photo-grid">
+                {{- range $photos }}
+                    {{ partial "photo-card.html" (dict "photo" .) }}
+                {{- end }}
+            </div>
+            <p class="gallery-empty" id="gallery-empty" hidden>没有符合条件的作品。</p>
+        </div>
+    </section>
+{{ end }}

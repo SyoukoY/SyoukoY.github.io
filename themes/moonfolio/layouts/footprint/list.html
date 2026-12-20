@@ -1,0 +1,37 @@
+{{ define "main" }}
+    {{- $locs := partialCached "location-list.html" . "locs" -}}
+    <section class="footprint-page">
+        <header class="page-header page-header--split">
+            <div class="container">
+                <div class="page-header__split">
+                    <h1>{{ .Title }}</h1>
+                    {{- with .Description }}
+                        <p class="page-header__right">{{ . }}</p>
+                    {{- end }}
+                </div>
+            </div>
+        </header>
+        <div class="container">
+            {{- if $locs }}
+                <div class="location-grid">
+                    {{- range $locs }}
+                        <a class="location-card reveal-card" href="{{ printf "/gallery/?location=%s" (.slug | urlquery) }}" aria-label="{{ .name }}，{{ .count }} 张作品">
+                            <span class="location-card__image">
+                                {{- with .cover }}
+                                    <img src="{{ partial "photo-url.html" (dict "photo" . "width" 1000) }}" alt="" loading="lazy" decoding="async">
+                                {{- end }}
+                            </span>
+                            <span class="location-card__body">
+                                <span class="location-card__name">{{ .name }}</span>
+                                <span class="location-card__count">{{ .count }} 张作品</span>
+                            </span>
+                        </a>
+                    {{- end }}
+                </div>
+                <p class="footprint-stat"><span class="footprint-stat__dot" aria-hidden="true"></span>已记录 {{ len $locs }} 处地点</p>
+            {{- else }}
+                <p class="gallery-empty">还没有地点记录。</p>
+            {{- end }}
+        </div>
+    </section>
+{{ end }}

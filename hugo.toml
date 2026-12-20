@@ -1,0 +1,28 @@
+baseURL = "https://syoukoy.github.io/"
+title = "月球上见面"
+theme = "moonfolio"
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+enableRobotsTXT = false
+
+# 分类是内容目录，不是 Hugo taxonomy。空的 [taxonomies] 会禁用默认分类法。
+[taxonomies]
+
+[params]
+    author = "月球上见面"
+    siteName = "月球上见面"
+    description = "月球上见面的摄影作品集。"
+    bio = "我希望我的照片能够治愈你"
+    heroKicker = "DARKROOM ARCHIVE · 月球上见面"
+    heroTitle = "月球上见面"
+    heroSubtitle = "我希望我的照片能够治愈你"
+    heroInterval = 6000
+
+[outputs]
+    home = ["HTML", "RSS"]
+    section = ["HTML"]
+    page = ["HTML"]
+
+[markup]
+    [markup.goldmark.renderer]
+        unsafe = true

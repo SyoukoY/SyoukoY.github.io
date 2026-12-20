@@ -1,0 +1,36 @@
+{{- $isHome := .IsHome -}}
+{{- $section := .Section -}}
+<header class="site-header" id="site-header">
+    <div class="site-header__inner">
+        <a class="site-logo" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} 首页">{{ site.Title }}</a>
+        <div class="site-header__actions">
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换明暗主题">
+                <span class="icon-sun" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3.5"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                </span>
+                <span class="icon-moon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.8 13.1A8.7 8.7 0 1 1 10.9 3.2a7 7 0 0 0 9.9 9.9Z"></path>
+                    </svg>
+                </span>
+            </button>
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
+                <ul>
+                    <li><a{{ if $isHome }} class="is-active" aria-current="page"{{ end }} href="{{ "/" | relURL }}">首页</a></li>
+                    <li><a{{ if eq $section "gallery" }} class="is-active" aria-current="page"{{ end }} href="{{ "gallery/" | relURL }}">作品</a></li>
+                    <li><a{{ if eq $section "categories" }} class="is-active" aria-current="page"{{ end }} href="{{ "categories/" | relURL }}">分类</a></li>
+                    <li><a{{ if eq $section "footprint" }} class="is-active" aria-current="page"{{ end }} href="{{ "footprint/" | relURL }}">足迹</a></li>
+                    <li><a{{ if eq $section "about" }} class="is-active" aria-current="page"{{ end }} href="{{ "about/" | relURL }}">关于</a></li>
+                </ul>
+            </nav>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="切换导航">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>

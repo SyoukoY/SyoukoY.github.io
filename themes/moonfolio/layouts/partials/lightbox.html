@@ -1,0 +1,50 @@
+<div class="lightbox" id="lightbox" hidden>
+    <img class="lightbox__backdrop-image" id="lightbox-backdrop" alt="" aria-hidden="true">
+    <div class="lightbox__scrim" data-lightbox-close aria-hidden="true"></div>
+    <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" tabindex="-1">
+        <div class="lightbox__bar">
+            <span class="lightbox__counter" id="lightbox-counter"></span>
+            <div class="lightbox__actions">
+                <button class="lightbox__icon" id="lightbox-play" type="button" aria-label="自动播放" aria-pressed="false">
+                    <span class="lightbox__icon-play" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                    </span>
+                    <span class="lightbox__icon-pause" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg>
+                    </span>
+                </button>
+                <button class="lightbox__icon" id="lightbox-fullscreen" type="button" aria-label="全屏查看" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"></path>
+                    </svg>
+                </button>
+                <button class="lightbox__icon" id="lightbox-close" type="button" aria-label="关闭照片查看器">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="lightbox__progress" aria-hidden="true">
+            <span class="lightbox__progress-fill" id="lightbox-progress-fill"></span>
+        </div>
+        <div class="lightbox__body">
+            <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="上一张">‹</button>
+            <div class="lightbox__visual">
+                <figure class="lightbox__figure">
+                    <img class="lightbox__image" id="lightbox-image" alt="">
+                </figure>
+                <div class="lightbox__strip" id="lightbox-strip" aria-label="照片缩略图"></div>
+            </div>
+            <aside class="lightbox__panel">
+                <div class="lightbox__panel-inner" id="lightbox-panel">
+                    <p class="lightbox__eyebrow">作品信息</p>
+                    <h2 class="lightbox__title" id="lightbox-title"></h2>
+                    <div class="lightbox__tags" id="lightbox-tags"></div>
+                    <dl class="lightbox__meta" id="lightbox-meta"></dl>
+                </div>
+            </aside>
+            <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="下一张">›</button>
+        </div>
+    </div>
+</div>

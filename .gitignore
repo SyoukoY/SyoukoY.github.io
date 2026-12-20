@@ -1,0 +1,17 @@
+# Hugo generated output and caches
+public/
+resources/
+.hugo_build.lock
+
+# Node dependencies
+node_modules/
+
+# 原图母版只保存在本地，不随站点发布
+source-images/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

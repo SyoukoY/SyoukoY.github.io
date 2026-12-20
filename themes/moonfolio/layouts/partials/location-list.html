@@ -1,0 +1,12 @@
+{{- $photos := partialCached "photo-list.html" . "all" -}}
+{{- $locs := slice -}}
+{{- with hugo.Data.locations -}}
+  {{- range .location -}}
+    {{- $matches := where $photos "location" .name -}}
+    {{- if gt (len $matches) 0 -}}
+      {{- $locs = $locs | append (dict "name" .name "slug" .slug "lat" .lat "lng" .lng "count" (len $matches) "cover" (index $matches 0)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $locs = sort $locs "count" "desc" -}}
+{{- return $locs -}}

@@ -1,0 +1,25 @@
+{{ define "main" }}
+    <section class="about-page">
+        <div class="container">
+            <header class="about-page__header">
+                <span class="about-page__mark" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1">
+                        <circle cx="60" cy="60" r="56"></circle>
+                        <circle cx="60" cy="60" r="42" opacity="0.55"></circle>
+                        <path d="M79 37c-14 3-24 15-24 30 0 14 10 27 24 31-19 4-39-5-48-24-10-21-3-47 18-59 10-6 20-8 30-6" fill="currentColor" stroke="none"></path>
+                        <path d="M30 36l2.4 6.6L39 45l-6.6 2.4L30 54l-2.4-6.6L21 45l6.6-2.4z" fill="currentColor" stroke="none"></path>
+                        <circle cx="85" cy="34" r="1.8" fill="currentColor" stroke="none"></circle>
+                        <circle cx="92" cy="57" r="1.2" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                </span>
+                <div class="about-page__intro">
+                    <h1>{{ site.Title }}</h1>
+                    <p>{{ site.Params.bio }}</p>
+                </div>
+            </header>
+            <div class="prose">
+                {{ .Content }}
+            </div>
+        </div>
+    </section>
+{{ end }}

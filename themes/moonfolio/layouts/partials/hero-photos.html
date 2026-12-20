@@ -1,0 +1,5 @@
+{{- $all := partialCached "photo-list.html" . "all" -}}
+{{- $featured := where $all "featured" true -}}
+{{- $hero := first 6 $featured -}}
+{{- if lt (len $hero) 3 -}}{{- $hero = first 6 $all -}}{{- end -}}
+{{- return $hero -}}

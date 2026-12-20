@@ -1,0 +1,88 @@
+{{ define "main" }}
+    {{- $hero := partialCached "hero-photos.html" . "hero" -}}
+    {{- $first := dict -}}
+    {{- with $hero -}}{{- $first = index . 0 -}}{{- end -}}
+    {{- $cats := partialCached "category-list.html" . "cats" -}}
+    <section class="hero" id="hero" data-hero-interval="{{ site.Params.heroInterval | default 6000 }}" style="--hero-duration: {{ site.Params.heroInterval | default 6000 }}ms">
+        <div class="hero__media">
+            {{- with $first }}
+                <img class="hero__image is-active" id="hero-image" src="{{ partial "photo-url.html" (dict "photo" . "width" 1920) }}" srcset="{{ printf "%s 640w, %s 960w, %s 1280w, %s 1920w" (partial "photo-url.html" (dict "photo" . "width" 640)) (partial "photo-url.html" (dict "photo" . "width" 960)) (partial "photo-url.html" (dict "photo" . "width" 1280)) (partial "photo-url.html" (dict "photo" . "width" 1920)) }}" sizes="100vw" alt="{{ .alt }}" fetchpriority="high" decoding="async">
+            {{- end }}
+            <div class="hero__scrim"></div>
+        </div>
+        {{- if gt (len $hero) 1 }}
+        <div class="hero__dots" id="hero-dots" aria-label="首屏作品">
+            {{- range $i, $photo := $hero }}
+                <button class="hero-dot{{ if eq $i 0 }} is-active{{ end }}" type="button" data-hero-index="{{ $i }}" aria-label="显示第 {{ add $i 1 }} 张作品" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}"></button>
+            {{- end }}
+        </div>
+        {{- end }}
+        <div class="hero__content">
+            <p class="hero__kicker">{{ site.Params.heroKicker }}</p>
+            <h1 class="hero__title">{{ site.Params.heroTitle }}</h1>
+            <p class="hero__subtitle">{{ site.Params.heroSubtitle }}</p>
+            <a class="button button--pill hero__cta" href="{{ "gallery/" | relURL }}">查看全部作品</a>
+        </div>
+        {{- if $hero }}
+        <div class="hero__meta">
+            <span class="hero__caption" id="hero-caption">{{ $first.alt }}</span>
+            {{- if gt (len $hero) 1 }}
+            <div class="hero__markers" id="hero-markers" aria-label="首屏作品">
+                {{- range $i, $photo := $hero }}
+                    <button class="hero-marker{{ if eq $i 0 }} is-active{{ end }}" type="button" data-hero-index="{{ $i }}" aria-label="显示第 {{ add $i 1 }} 张作品" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}"></button>
+                {{- end }}
+            </div>
+            {{- end }}
+        </div>
+        {{- end }}
+        <a class="hero__scroll" href="#categories" aria-label="向下浏览分类">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </a>
+        <div class="hero__corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        {{- if $hero }}
+        {{- $slides := slice -}}
+        {{- range $hero -}}
+            {{- $slides = $slides | append (dict "src" (partial "photo-url.html" (dict "photo" . "width" 1920)) "title" .alt "srcset" (printf "%s 640w, %s 960w, %s 1280w, %s 1920w" (partial "photo-url.html" (dict "photo" . "width" 640)) (partial "photo-url.html" (dict "photo" . "width" 960)) (partial "photo-url.html" (dict "photo" . "width" 1280)) (partial "photo-url.html" (dict "photo" . "width" 1920)))) -}}
+        {{- end -}}
+        <script type="application/json" id="hero-data">{{ $slides | jsonify | safeJS }}</script>
+        {{- end }}
+    </section>
+
+    {{- with $cats }}
+    {{- $firstCategoryUrl := (index . 0).url -}}
+    <section class="home-explorer" id="categories" data-home-explorer aria-labelledby="home-explorer-title">
+        <div class="home-explorer__stage">
+            <h2 class="home-explorer__title" id="home-explorer-title">分类</h2>
+            {{- range $i, $category := . }}
+            {{- $cover := $category.cover -}}
+            <a class="explorer-card" href="{{ $category.url }}" data-explorer-card="{{ $i }}" style="--explorer-order: {{ $i }}" aria-label="{{ $category.title }}分类，{{ $category.count }} 张作品">
+                <span class="explorer-card__media">
+                    {{- with $cover }}
+                        {{- $img640 := partial "photo-url.html" (dict "photo" . "width" 640) -}}
+                        {{- $img1000 := partial "photo-url.html" (dict "photo" . "width" 1000) -}}
+                        {{- $img1280 := partial "photo-url.html" (dict "photo" . "width" 1280) -}}
+                        {{- $img1920 := partial "photo-url.html" (dict "photo" . "width" 1920) -}}
+                        <img class="explorer-card__image" src="{{ $img640 }}" srcset="{{ $img640 }} 640w, {{ $img1000 }} 1000w, {{ $img1280 }} 1280w, {{ $img1920 }} 1920w" sizes="(min-width: 901px) 13vw, 33vw" alt="" loading="lazy" decoding="async">
+                    {{- end }}
+                    <span class="explorer-card__scrim" aria-hidden="true"></span>
+                    <span class="explorer-card__focus" aria-hidden="true">
+                        <span class="explorer-card__focus-title">{{ $category.title }}</span>
+                        <span class="explorer-card__focus-meta">{{ $category.count }} 张作品</span>
+                    </span>
+                    <span class="explorer-card__corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </span>
+                <span class="explorer-card__label">{{ $category.title }}</span>
+            </a>
+            {{- end }}
+        </div>
+        <div class="home-explorer__footer">
+            <p class="home-explorer__hint">点击封面聚焦 · 方向键切换 · Esc 返回</p>
+            <div class="home-explorer__controls" data-explorer-controls inert aria-hidden="true">
+                <span class="home-explorer__counter" data-explorer-counter></span>
+                <button class="home-explorer__close" type="button" data-explorer-close aria-label="关闭聚焦预览">×</button>
+                <a class="home-explorer__view button button--pill" href="{{ $firstCategoryUrl }}" data-explorer-view>浏览作品</a>
+            </div>
+        </div>
+    </section>
+    {{- end }}
+{{ end }}

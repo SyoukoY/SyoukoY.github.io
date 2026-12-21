@@ -1,0 +1,170 @@
+{
+  "categories": [
+    {
+      "key": "luminous",
+      "title": "流光",
+      "url": "/categories/luminous/",
+      "weight": 1
+    },
+    {
+      "key": "wild",
+      "title": "旷野",
+      "url": "/categories/wild/",
+      "weight": 2
+    },
+    {
+      "key": "human",
+      "title": "人间",
+      "url": "/categories/human/",
+      "weight": 3
+    },
+    {
+      "key": "structure",
+      "title": "构筑",
+      "url": "/categories/structure/",
+      "weight": 4
+    }
+  ],
+  "locations": [
+    {
+      "name": "广东",
+      "slug": "guangdong"
+    },
+    {
+      "name": "浙江",
+      "slug": "zhejiang"
+    },
+    {
+      "name": "云南",
+      "slug": "yunnan"
+    },
+    {
+      "name": "安徽",
+      "slug": "anhui"
+    },
+    {
+      "name": "福建",
+      "slug": "fujian"
+    },
+    {
+      "name": "江西",
+      "slug": "jiangxi"
+    },
+    {
+      "name": "上海",
+      "slug": "shanghai"
+    },
+    {
+      "name": "江苏",
+      "slug": "jiangsu"
+    },
+    {
+      "name": "天津",
+      "slug": "tianjin"
+    },
+    {
+      "name": "青海",
+      "slug": "qinghai"
+    },
+    {
+      "name": "内蒙古",
+      "slug": "inner-mongolia"
+    },
+    {
+      "name": "日本",
+      "slug": "japan"
+    },
+    {
+      "name": "河北",
+      "slug": "hebei"
+    },
+    {
+      "name": "北京",
+      "slug": "beijing"
+    },
+    {
+      "name": "重庆",
+      "slug": "chongqing"
+    },
+    {
+      "name": "山西",
+      "slug": "shanxi"
+    },
+    {
+      "name": "辽宁",
+      "slug": "liaoning"
+    },
+    {
+      "name": "吉林",
+      "slug": "jilin"
+    },
+    {
+      "name": "黑龙江",
+      "slug": "heilongjiang"
+    },
+    {
+      "name": "山东",
+      "slug": "shandong"
+    },
+    {
+      "name": "河南",
+      "slug": "henan"
+    },
+    {
+      "name": "湖北",
+      "slug": "hubei"
+    },
+    {
+      "name": "湖南",
+      "slug": "hunan"
+    },
+    {
+      "name": "广西",
+      "slug": "guangxi"
+    },
+    {
+      "name": "海南",
+      "slug": "hainan"
+    },
+    {
+      "name": "四川",
+      "slug": "sichuan"
+    },
+    {
+      "name": "贵州",
+      "slug": "guizhou"
+    },
+    {
+      "name": "西藏",
+      "slug": "tibet"
+    },
+    {
+      "name": "陕西",
+      "slug": "shaanxi"
+    },
+    {
+      "name": "甘肃",
+      "slug": "gansu"
+    },
+    {
+      "name": "宁夏",
+      "slug": "ningxia"
+    },
+    {
+      "name": "新疆",
+      "slug": "xinjiang"
+    },
+    {
+      "name": "台湾",
+      "slug": "taiwan"
+    },
+    {
+      "name": "香港",
+      "slug": "hong-kong"
+    },
+    {
+      "name": "澳门",
+      "slug": "macau"
+    }
+  ]
+}

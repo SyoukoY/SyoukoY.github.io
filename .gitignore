@@ -6,6 +6,10 @@ resources/
 # Node dependencies
 node_modules/
 
+# Wrangler 本地状态与本地密钥
+.wrangler/
+.dev.vars
+
 # 原图母版只保存在本地，不随站点发布
 source-images/
 

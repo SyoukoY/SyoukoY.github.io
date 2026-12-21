@@ -31,7 +31,14 @@
     </main>
     {{ partial "footer.html" . }}
     {{ partial "lightbox.html" . }}
+    {{ partial "admin-entry.html" . }}
+    {{- $photosScript := resources.Get "js/photos.js" | minify | fingerprint -}}
+    <script src="{{ $photosScript.RelPermalink }}" integrity="{{ $photosScript.Data.Integrity }}"></script>
     {{- $script := resources.Get "js/moon.js" | minify | fingerprint -}}
     <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+    {{- $adminScript := resources.Get "js/site-admin.js" | minify | fingerprint -}}
+    <script src="{{ $adminScript.RelPermalink }}" integrity="{{ $adminScript.Data.Integrity }}" defer></script>
+    {{- $statsScript := resources.Get "js/stats.js" | minify | fingerprint -}}
+    <script src="{{ $statsScript.RelPermalink }}" integrity="{{ $statsScript.Data.Integrity }}" defer></script>
 </body>
 </html>

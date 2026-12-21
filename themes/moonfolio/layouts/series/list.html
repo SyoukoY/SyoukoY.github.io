@@ -1,0 +1,19 @@
+{{ define "main" }}
+    <section class="gallery-page series-page">
+        <header class="page-header">
+            <div class="container">
+                <h1>{{ .Title }}</h1>
+                {{- with .Description }}<p class="page-description">{{ . }}</p>{{- end }}
+                <p class="photo-count" id="series-count"></p>
+            </div>
+        </header>
+        <div class="container">
+            <div class="series-list" id="series-list" data-series-list></div>
+            <div class="series-detail" id="series-detail" data-series-detail hidden>
+                <button class="btn btn-ghost" type="button" id="series-back">← 返回专题列表</button>
+                <div class="series-detail__head" id="series-detail-head"></div>
+                <div class="photo-grid" id="series-photo-grid"></div>
+            </div>
+        </div>
+    </section>
+{{ end }}

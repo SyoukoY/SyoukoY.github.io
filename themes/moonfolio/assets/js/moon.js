@@ -1,6 +1,8 @@
 (function () {
     'use strict';
 
+    var start = function () {
+
     var root = document.documentElement;
     var body = document.body;
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -847,6 +849,9 @@
         var analysisOpen = false;
         var analysisSeq = 0;
         var analysisCache = {};
+        var fullImageToken = 0;
+        var introToken = 0;
+        var introTimer = null;
 
         var clampNumber = function (value, min, max) {
             return Math.min(max, Math.max(min, value));
@@ -863,7 +868,7 @@
         };
 
         var thumbnailUrl = function (card) {
-            return (card.getAttribute('data-full') || '').replace('/w_1920/', '/w_640/');
+            return (card.getAttribute('data-full') || '').replace(/\/w_(1920|2560|3840)\//, '/w_640/');
         };
 
         var addMetaRow = function (label, value) {
@@ -1686,14 +1691,15 @@
             });
         };
 
-        var renderLightbox = function (animate) {
+        var renderLightbox = function (animate, skipSource) {
             var card = lightboxCards[lightboxIndex];
             if (!card) {
                 return;
             }
+            fullImageToken += 1;
             var title = card.getAttribute('data-title') || '照片';
             var source = card.getAttribute('data-full') || '';
-            if (lightboxImage.getAttribute('src') !== source) {
+            if (!skipSource && lightboxImage.getAttribute('src') !== source) {
                 lightboxImage.src = source;
             }
             lightboxImage.alt = title;
@@ -1864,11 +1870,43 @@
             }
         };
 
+        var clearLightboxImageMotion = function () {
+            window.clearTimeout(introTimer);
+            introTimer = null;
+            lightbox.classList.remove('is-intro', 'is-closing');
+            lightboxImage.style.removeProperty('transition');
+            lightboxImage.style.removeProperty('transform');
+            lightboxImage.style.removeProperty('transform-origin');
+            lightboxImage.style.removeProperty('width');
+            lightboxImage.style.removeProperty('height');
+            lightboxImage.style.removeProperty('opacity');
+        };
+
+        var loadFullLightboxImage = function (card) {
+            if (!card) {
+                return;
+            }
+            var token = ++fullImageToken;
+            var fullSrc = card.getAttribute('data-full') || '';
+            if (!fullSrc || lightboxImage.getAttribute('src') === fullSrc) {
+                return;
+            }
+            var loader = new Image();
+            loader.onload = function () {
+                if (token !== fullImageToken || lightbox.hidden || !lightbox.classList.contains('is-open')) {
+                    return;
+                }
+                lightboxImage.src = fullSrc;
+            };
+            loader.src = fullSrc;
+        };
+
         var openLightbox = function (card) {
             if (!card || !lightbox.hidden) {
                 return;
             }
             clearTimeout(lightboxCloseTimer);
+            clearLightboxImageMotion();
             lightboxClosing = false;
             lightboxCards = getVisibleCards();
             lightboxIndex = lightboxCards.indexOf(card);
@@ -1888,16 +1926,118 @@
             }
             resetAnalysis();
             renderThumbnails();
+
+            var originImage = card.querySelector('.photo-card__image');
+            var originRect = originImage ? originImage.getBoundingClientRect() : null;
+            var originSource = originImage ? (originImage.currentSrc || originImage.src) : '';
+            var canAnimate = !reduceMotion && originRect && originRect.width > 0 && originRect.height > 0 && originSource;
+            var fullSource = card.getAttribute('data-full') || '';
+
             lightbox.classList.remove('is-open');
+            if (canAnimate) {
+                lightbox.classList.add('is-intro');
+            }
             lightbox.hidden = false;
             body.classList.add('lightbox-open');
-            renderLightbox(false);
-            void lightbox.offsetWidth;
-            requestAnimationFrame(function () {
-                lightbox.classList.add('is-open');
-            });
+            renderLightbox(false, true);
+            lightboxImage.src = canAnimate ? originSource : fullSource;
+            lightboxImage.alt = card.getAttribute('data-title') || '照片';
             if (lightboxClose) {
                 lightboxClose.focus();
+            }
+
+            var token = ++introToken;
+            var openWithFullImage = function () {
+                if (token !== introToken || lightbox.hidden) {
+                    return;
+                }
+                lightbox.classList.remove('is-intro');
+                lightbox.classList.add('is-open');
+                lightboxImage.src = fullSource;
+                loadFullLightboxImage(card);
+            };
+
+            if (!canAnimate) {
+                void lightbox.offsetWidth;
+                requestAnimationFrame(function () {
+                    if (token === introToken && !lightbox.hidden) {
+                        lightbox.classList.add('is-open');
+                    }
+                });
+                return;
+            }
+
+            var beginFlip = function () {
+                if (token !== introToken || lightbox.hidden || lightboxClosing) {
+                    return;
+                }
+                void lightboxImage.offsetWidth;
+                var targetRect = lightboxImage.getBoundingClientRect();
+                if (targetRect.width <= 0 || targetRect.height <= 0) {
+                    openWithFullImage();
+                    return;
+                }
+                var dx = originRect.left - targetRect.left;
+                var dy = originRect.top - targetRect.top;
+                var scaleX = originRect.width / targetRect.width;
+                var scaleY = originRect.height / targetRect.height;
+                lightboxImage.style.transformOrigin = '0 0';
+                lightboxImage.style.transition = 'none';
+                lightboxImage.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scaleX + ', ' + scaleY + ')';
+                void lightboxImage.offsetWidth;
+                lightboxImage.style.transition = 'transform 420ms cubic-bezier(0.22, 0.75, 0.2, 1)';
+                lightbox.classList.add('is-open');
+                lightboxImage.style.transform = '';
+
+                var finished = false;
+                var finish = function () {
+                    if (finished) {
+                        return;
+                    }
+                    finished = true;
+                    lightboxImage.removeEventListener('transitionend', onTransitionEnd);
+                    window.clearTimeout(introTimer);
+                    introTimer = null;
+                    if (token !== introToken) {
+                        return;
+                    }
+                    lightboxImage.style.removeProperty('transition');
+                    lightboxImage.style.removeProperty('transform');
+                    lightboxImage.style.removeProperty('transform-origin');
+                    lightbox.classList.remove('is-intro');
+                    loadFullLightboxImage(card);
+                };
+                var onTransitionEnd = function (event) {
+                    if (event.target !== lightboxImage || event.propertyName !== 'transform') {
+                        return;
+                    }
+                    finish();
+                };
+                lightboxImage.addEventListener('transitionend', onTransitionEnd);
+                introTimer = window.setTimeout(finish, 520);
+            };
+
+            if (lightboxImage.complete && lightboxImage.naturalWidth > 0) {
+                requestAnimationFrame(beginFlip);
+            } else {
+                var started = false;
+                var onLoad = function () {
+                    if (started) {
+                        return;
+                    }
+                    started = true;
+                    lightboxImage.removeEventListener('load', onLoad);
+                    requestAnimationFrame(beginFlip);
+                };
+                lightboxImage.addEventListener('load', onLoad);
+                introTimer = window.setTimeout(function () {
+                    if (started) {
+                        return;
+                    }
+                    started = true;
+                    lightboxImage.removeEventListener('load', onLoad);
+                    openWithFullImage();
+                }, 300);
             }
         };
 
@@ -1906,19 +2046,26 @@
                 return;
             }
             lightboxClosing = true;
+            window.clearTimeout(introTimer);
+            introTimer = null;
+            introToken += 1;
+            fullImageToken += 1;
             stopAutoplay();
             stopIdleTimer();
             if (document.fullscreenElement === lightbox && document.exitFullscreen) {
                 document.exitFullscreen().catch(function () {});
             }
-            lightbox.classList.remove('is-open');
-            lightboxCloseTimer = window.setTimeout(function () {
+            lightbox.classList.remove('is-intro');
+            var card = lightboxCards[lightboxIndex];
+            var cardImage = card ? card.querySelector('.photo-card__image') : null;
+
+            var finalize = function () {
                 lightbox.hidden = true;
                 lightboxClosing = false;
                 body.classList.remove('lightbox-open');
+                clearLightboxImageMotion();
                 lightboxImage.removeAttribute('src');
                 lightboxBackdropImage.removeAttribute('src');
-                lightboxImage.style.transform = '';
                 if (lightboxStrip) {
                     lightboxStrip.textContent = '';
                 }
@@ -1932,7 +2079,54 @@
                 if (lastFocused && document.contains(lastFocused)) {
                     lastFocused.focus();
                 }
-            }, reduceMotion ? 0 : 380);
+            };
+
+            if (!reduceMotion && !zoomActive && !fullscreenActive && cardImage && lightbox.classList.contains('is-open') && lightboxImage.getAttribute('src')) {
+                var targetRect = cardImage.getBoundingClientRect();
+                var currentRect = lightboxImage.getBoundingClientRect();
+                var onScreen = targetRect.width > 0 && targetRect.height > 0
+                    && targetRect.right > 0 && targetRect.bottom > 0
+                    && targetRect.left < window.innerWidth && targetRect.top < window.innerHeight;
+                if (onScreen && currentRect.width > 0 && currentRect.height > 0) {
+                    var dx = targetRect.left - currentRect.left;
+                    var dy = targetRect.top - currentRect.top;
+                    var scaleX = targetRect.width / currentRect.width;
+                    var scaleY = targetRect.height / currentRect.height;
+                    lightbox.classList.add('is-closing');
+                    lightboxImage.style.transformOrigin = '0 0';
+                    lightboxImage.style.transition = 'none';
+                    lightboxImage.style.transform = '';
+                    void lightboxImage.offsetWidth;
+                    lightboxImage.style.transition = 'transform 340ms cubic-bezier(0.22, 0.75, 0.2, 1)';
+                    lightboxImage.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) scale(' + scaleX + ', ' + scaleY + ')';
+                    lightbox.classList.remove('is-open');
+
+                    var done = false;
+                    var finishCollapse = function () {
+                        if (done) {
+                            return;
+                        }
+                        done = true;
+                        lightboxImage.removeEventListener('transitionend', onCollapseEnd);
+                        window.clearTimeout(introTimer);
+                        introTimer = null;
+                        window.clearTimeout(lightboxCloseTimer);
+                        finalize();
+                    };
+                    var onCollapseEnd = function (event) {
+                        if (event.target !== lightboxImage || event.propertyName !== 'transform') {
+                            return;
+                        }
+                        finishCollapse();
+                    };
+                    lightboxImage.addEventListener('transitionend', onCollapseEnd);
+                    introTimer = window.setTimeout(finishCollapse, 440);
+                    return;
+                }
+            }
+
+            lightbox.classList.remove('is-open');
+            lightboxCloseTimer = window.setTimeout(finalize, reduceMotion ? 0 : 380);
         };
 
         var trapLightboxFocus = function (event) {
@@ -2255,5 +2449,13 @@
             clampZoomPosition();
             applyZoomTransform();
         }, { passive: true });
+    }
+    };
+
+    var ready = window.__photosReady;
+    if (ready && typeof ready.then === 'function') {
+        ready.then(start, function () { start(); });
+    } else {
+        start();
     }
 })();

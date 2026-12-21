@@ -1,0 +1,14 @@
+name = "yueqiu-photo"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "public"
+
+# 照片元数据（管理后台上传时写入）
+[[d1_databases]]
+binding = "DB"
+database_name = "yueqiu-photo-db"
+database_id = "012e7175-d2eb-4dc9-9442-99588d1e665c"
+
+# 展示图（原图不上传）
+[[kv_namespaces]]
+binding = "PHOTOS"
+id = "a046f39d4eca471d9aae84aad432204c"

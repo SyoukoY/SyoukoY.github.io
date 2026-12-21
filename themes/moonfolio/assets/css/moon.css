@@ -1451,7 +1451,7 @@ html.is-home-page {
     border-radius: var(--radius-card);
     background: var(--bg-elevated);
     color: #fff;
-    transition: flex-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s ease;
+    transition: flex-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease, background-color 0.3s ease;
 }
 
 .showcase-card::after {
@@ -1465,6 +1465,21 @@ html.is-home-page {
 
 .showcase-card.is-active {
     flex-grow: 6.4;
+}
+
+/* 参考站效果：鼠标悬停在未展开的分类窄条上时，窄条会先浮起并略微展开；点击后成为当前分类。 */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+    .showcase-card:not(.is-active):hover {
+        flex-grow: 2.15;
+        z-index: 1;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48), 0 14px 34px rgba(0, 0, 0, 0.28);
+        transition: flex-grow 0.32s ease, box-shadow 0.32s ease, background-color 0.3s ease;
+    }
+
+    .showcase-card:not(.is-active):hover .showcase-card__image {
+        filter: grayscale(0.3) brightness(0.82);
+        transition: filter 0.32s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
 }
 
 .showcase-card__image {
@@ -2152,6 +2167,18 @@ html.is-home-page {
 
 .lightbox.is-open .lightbox__image {
     transform: scale(1);
+}
+
+/* 打开/关闭时的 FLIP 过渡：关闭对话框整体的位移与缩放，让图片从卡片位置顺滑飞到最终位置。 */
+.lightbox.is-intro .lightbox__dialog,
+.lightbox.is-closing .lightbox__dialog {
+    transform: none !important;
+    transition: opacity 0.35s ease;
+}
+
+.lightbox.is-intro .lightbox__image {
+    transform: none;
+    transition: none;
 }
 
 .lightbox.is-zoomed .lightbox__image {
@@ -3508,3 +3535,118 @@ html.is-home-page {
         animation-duration: 0.001ms !important;
     }
 }
+
+/* ---------- 专题（组照） ---------- */
+
+.series-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.series-card {
+    appearance: none; display: block; text-align: left; padding: 0; border: 1px solid var(--line);
+    border-radius: var(--radius-card); background: var(--bg-elevated); color: var(--text);
+    font: inherit; cursor: pointer; overflow: hidden; transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.series-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.series-card__media { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--bg-soft); }
+.series-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.series-card__body { display: grid; gap: 5px; padding: 18px 20px 20px; position: relative; }
+.series-card__index { position: absolute; top: 12px; right: 18px; font-family: var(--font-display); font-size: 28px; color: var(--muted); }
+.series-card__title { font-family: var(--font-display); font-size: 26px; }
+.series-card__subtitle { font-size: 13px; color: var(--text-soft); }
+.series-card__meta { font-size: 12px; color: var(--muted); }
+.series-detail { padding-top: 8px; }
+.series-detail__head { margin: 18px 0 26px; }
+.series-detail__head h2 { font-family: var(--font-display); font-size: 34px; margin: 0 0 8px; }
+.series-detail__subtitle { font-size: 15px; color: var(--text-soft); margin: 0 0 12px; }
+.series-detail__desc { font-size: 14px; line-height: 1.8; color: var(--text-soft); max-width: 720px; margin: 0 0 12px; }
+.series-detail[hidden] { display: none; }
+
+@media (max-width: 760px) {
+    .series-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- 主站管理入口（登录后出现的内联编辑） ---------- */
+
+.site-admin-entry {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 120;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: rgba(16, 18, 20, 0.88);
+    color: var(--text);
+    font: 500 12px/1 var(--font-ui);
+    letter-spacing: 0.08em;
+    padding: 10px 16px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.site-admin-entry:hover { opacity: 0.85; transform: translateY(-1px); }
+html[data-theme="light"] .site-admin-entry { background: rgba(244, 241, 232, 0.9); }
+
+.site-admin-card-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 4;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    background: rgba(8, 9, 10, 0.82);
+    color: #fff;
+    font: 500 11px/1 var(--font-ui);
+    padding: 6px 11px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+.site-admin-on .photo-card { position: relative; }
+.site-admin-on .photo-card:hover .site-admin-card-btn,
+.site-admin-on .photo-card:focus-within .site-admin-card-btn { opacity: 1; }
+
+.site-admin-dialog {
+    width: min(440px, calc(100% - 32px));
+    max-height: calc(100vh - 40px);
+    overflow: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: var(--bg-elevated);
+    color: var(--text);
+    padding: 22px;
+}
+.site-admin-dialog::backdrop { background: rgba(0, 0, 0, 0.7); }
+.site-admin-form { display: grid; gap: 10px; }
+.site-admin-form h2 { margin: 0 0 4px; font-size: 18px; }
+.site-admin-form label { font: 500 12px/1.4 var(--font-ui); color: var(--muted); }
+.site-admin-form input[type="text"],
+.site-admin-form input[type="password"],
+.site-admin-form input[type="datetime-local"],
+.site-admin-form select {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--bg-soft);
+    color: var(--text);
+    font: inherit;
+    padding: 9px 10px;
+    min-height: 40px;
+}
+.site-admin-check { display: inline-flex; align-items: center; gap: 8px; color: var(--text) !important; }
+.site-admin-hint { margin: 0 0 6px; font: 400 12px/1.6 var(--font-ui); color: var(--muted); }
+.site-admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.site-admin-btn {
+    border: 1px solid var(--line-strong); border-radius: 999px; background: transparent;
+    color: var(--text); font: 500 13px/1 var(--font-ui); padding: 9px 15px; cursor: pointer;
+}
+.site-admin-btn:hover { background: var(--surface-hover); }
+.site-admin-btn--primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+.site-admin-btn--danger { color: #ff8a8a; border-color: rgba(255, 138, 138, 0.5); }
+.site-admin-link { margin-top: 6px; font: 400 12px/1 var(--font-ui); color: var(--accent-blue); }
+.site-admin-error { margin: 0; color: #ff8a8a; font: 400 12px/1.5 var(--font-ui); }
+.site-admin-ok { margin: 0; color: #86d6a2; font: 400 12px/1.5 var(--font-ui); }
+
+@media (max-width: 600px) {
+    .site-admin-entry { right: 12px; bottom: 12px; padding: 9px 14px; }
+    .site-admin-card-btn { opacity: 1; }
+}
+

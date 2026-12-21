@@ -1,9 +1,9 @@
-# 占位作品数据：等你提供真实照片后，用 tools/build-display-images.mjs 生成展示图并替换这些条目。
+﻿# 占位作品数据：等你提供真实照片后，用 tools/build-display-images.mjs 生成展示图并替换这些条目。
 # 这些 src 只用于生成展示图 URL，不会把原始文件发布到站点。
 [[photo]]
 src = "/images/photos/placeholder-07.jpg"
 alt = "城市示例 07"
-category = "humanist"
+category = "human"
 focus = "35"
 iso = "200"
 aperture = "4"
@@ -26,7 +26,7 @@ featured = true
 [[photo]]
 src = "/images/photos/placeholder-08.jpg"
 alt = "馆藏示例 08"
-category = "exhibits"
+category = "human"
 focus = "28"
 iso = "800"
 aperture = "4"
@@ -49,7 +49,7 @@ featured = true
 [[photo]]
 src = "/images/photos/placeholder-01.jpg"
 alt = "山川示例 01"
-category = "scenery"
+category = "wild"
 focus = "35"
 iso = "100"
 aperture = "8"
@@ -72,7 +72,7 @@ featured = true
 [[photo]]
 src = "/images/photos/placeholder-02.jpg"
 alt = "水岸示例 02"
-category = "water"
+category = "wild"
 focus = "24"
 iso = "100"
 aperture = "5.6"
@@ -95,7 +95,7 @@ featured = true
 [[photo]]
 src = "/images/photos/placeholder-03.jpg"
 alt = "城市示例 03"
-category = "humanist"
+category = "human"
 focus = "50"
 iso = "200"
 aperture = "4"
@@ -118,7 +118,7 @@ featured = true
 [[photo]]
 src = "/images/photos/placeholder-04.jpg"
 alt = "飞羽示例 04"
-category = "birds"
+category = "wild"
 focus = "200"
 iso = "400"
 aperture = "5.6"
@@ -141,7 +141,7 @@ featured = true
 [[photo]]
 src = "/images/photos/placeholder-05.jpg"
 alt = "动物示例 05"
-category = "animal"
+category = "wild"
 focus = "200"
 iso = "800"
 aperture = "6.3"
@@ -163,7 +163,7 @@ published = "2026-12-02T12:00:00+08:00"
 [[photo]]
 src = "/images/photos/placeholder-06.jpg"
 alt = "馆藏示例 06"
-category = "exhibits"
+category = "human"
 focus = "28"
 iso = "800"
 aperture = "4"
@@ -181,3 +181,4 @@ lens = "示例镜头"
 hash = "aa000006"
 source_hash = "66666666666666666666666666666666"
 published = "2026-12-01T22:00:00+08:00"
+

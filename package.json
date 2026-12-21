@@ -4,7 +4,8 @@
   "version": "0.2.0",
   "description": "月球上见面 摄影作品集（Hugo 静态站）",
   "scripts": {
-    "images": "node tools/build-display-images.mjs"
+    "images": "node tools/build-display-images.mjs",
+    "meta": "node tools/build-site-meta.mjs"
   },
   "devDependencies": {
     "sharp": "^0.35.6"

@@ -13,11 +13,11 @@
                     </svg>
                 </span>
                 <div class="about-page__intro">
-                    <h1>{{ site.Title }}</h1>
-                    <p>{{ site.Params.bio }}</p>
+                    <h1 data-site-title data-about-title>{{ site.Title }}</h1>
+                    <p data-site-bio>{{ site.Params.bio }}</p>
                 </div>
             </header>
-            <div class="prose">
+            <div class="prose" data-about-content>
                 {{ .Content }}
             </div>
         </div>

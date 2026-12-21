@@ -1,0 +1,39 @@
+{{- if not .IsHome -}}{{ end -}}
+<button class="site-admin-entry" id="site-admin-entry" type="button" aria-label="网站管理" title="网站管理">管理</button>
+
+<dialog class="site-admin-dialog" id="site-admin-login-dialog">
+    <form id="site-admin-login-form" class="site-admin-form">
+        <h2>网站管理</h2>
+        <p class="site-admin-hint">输入管理密码后，可在本页直接编辑或删除照片，也可以打开完整后台管理分类和网站文字。</p>
+        <label for="site-admin-password">管理密码</label>
+        <input id="site-admin-password" type="password" autocomplete="current-password" required>
+        <p class="site-admin-error" id="site-admin-login-error" hidden></p>
+        <div class="site-admin-actions">
+            <button type="submit" class="site-admin-btn site-admin-btn--primary">登录并编辑</button>
+            <button type="button" class="site-admin-btn" id="site-admin-login-cancel">取消</button>
+        </div>
+        <a class="site-admin-link" href="/admin/" id="site-admin-full-link">打开完整后台 ↗</a>
+    </form>
+</dialog>
+
+<dialog class="site-admin-dialog" id="site-admin-edit-dialog">
+    <form id="site-admin-edit-form" class="site-admin-form">
+        <h2 id="site-admin-edit-title">编辑照片</h2>
+        <label for="site-admin-edit-alt">标题</label>
+        <input id="site-admin-edit-alt" name="alt" type="text" maxlength="200" required>
+        <label for="site-admin-edit-category">分类</label>
+        <select id="site-admin-edit-category" name="category" required></select>
+        <label for="site-admin-edit-time">拍摄时间</label>
+        <input id="site-admin-edit-time" name="time" type="datetime-local">
+        <label for="site-admin-edit-place">拍摄地点</label>
+        <input id="site-admin-edit-place" name="place" type="text" maxlength="120">
+        <label class="site-admin-check"><input id="site-admin-edit-featured" name="featured" type="checkbox"> 设为首页精选</label>
+        <p class="site-admin-error" id="site-admin-edit-error" hidden></p>
+        <p class="site-admin-ok" id="site-admin-edit-ok" hidden></p>
+        <div class="site-admin-actions">
+            <button type="submit" class="site-admin-btn site-admin-btn--primary">保存</button>
+            <button type="button" class="site-admin-btn site-admin-btn--danger" id="site-admin-delete">删除照片</button>
+            <button type="button" class="site-admin-btn" id="site-admin-edit-cancel">取消</button>
+        </div>
+    </form>
+</dialog>

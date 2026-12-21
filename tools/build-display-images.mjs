@@ -16,8 +16,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceDir = path.join(root, 'source-images');
 const outDir = path.join(root, 'static', 'images', 'photos');
 
-// 这些宽度分别供首屏、灯箱、作品网格、分类封面和社交卡片使用。
-const widths = [640, 800, 960, 1000, 1200, 1280, 1920];
+// 这些宽度分别供首屏、灯箱、作品网格、分类封面、高分屏全屏浏览使用。
+const widths = [640, 800, 960, 1000, 1200, 1280, 1920, 2560, 3840];
+
+// 大图用更高的质量档位，小图保持较小体积。
+const qualityFor = (width) => (width <= 1280 ? 82 : width <= 1920 ? 88 : 90);
 const sourceExts = new Set(['.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff', '.avif']);
 
 const entries = (await readdir(sourceDir, { withFileTypes: true }))
@@ -48,7 +51,7 @@ for (const name of entries) {
       await sharp(input, { failOn: 'none' })
         .rotate()
         .resize({ width, withoutEnlargement: false })
-        .webp({ quality: 82, effort: 4 })
+        .webp({ quality: qualityFor(width), effort: 4 })
         .toFile(path.join(dir, `${stem}.webp`));
     });
   }
